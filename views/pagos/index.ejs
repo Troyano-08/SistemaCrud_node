@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<section class="section-heading">
+  <div>
+    <h1>Pagos</h1>
+    <p>Control de pagos asociados a cada proyecto registrado.</p>
+  </div>
+  <a href="/pagos/create" class="btn">Nuevo pago</a>
+</section>
+
+<section class="table-card">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Proyecto</th>
+        <th>Fecha de pago</th>
+        <th>Monto</th>
+        <th>Método</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (pagos.length === 0) { %>
+        <tr>
+          <td colspan="7" class="empty-state">No hay pagos registrados.</td>
+        </tr>
+      <% } %>
+      <% pagos.forEach((pago) => { %>
+        <tr>
+          <td data-label="ID"><%= pago.id_pago %></td>
+          <td data-label="Proyecto"><%= pago.nombre_proyecto %></td>
+          <td data-label="Fecha de pago"><%= pago.fecha_pago ? pago.fecha_pago.toISOString().slice(0, 10) : '-' %></td>
+          <td data-label="Monto">S/ <%= Number(pago.monto).toFixed(2) %></td>
+          <td data-label="Método"><%= pago.metodo_pago %></td>
+          <td data-label="Estado"><span class="status"><%= pago.estado_pago %></span></td>
+          <td data-label="Acciones" class="actions">
+            <a class="btn btn-small btn-secondary" href="/pagos/edit/<%= pago.id_pago %>">Editar</a>
+            <form action="/pagos/<%= pago.id_pago %>?_method=DELETE" method="POST">
+              <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('¿Eliminar este pago?')">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/footer') %>

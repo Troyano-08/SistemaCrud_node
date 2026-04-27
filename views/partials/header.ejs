@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %> | SANTRIX STUDIO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="/" class="brand">SANTRIX STUDIO</a>
+      <nav class="main-nav">
+        <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Inicio</a>
+        <a href="/clientes" class="<%= currentPath.startsWith('/clientes') ? 'active' : '' %>">Clientes</a>
+        <a href="/servicios" class="<%= currentPath.startsWith('/servicios') ? 'active' : '' %>">Servicios</a>
+        <a href="/proyectos" class="<%= currentPath.startsWith('/proyectos') ? 'active' : '' %>">Proyectos</a>
+        <a href="/pagos" class="<%= currentPath.startsWith('/pagos') ? 'active' : '' %>">Pagos</a>
+        <a href="/usuarios" class="<%= currentPath.startsWith('/usuarios') ? 'active' : '' %>">Usuarios</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container page-content">

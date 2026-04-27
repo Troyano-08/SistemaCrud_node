@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+
+<section class="section-heading">
+  <div>
+    <h1>Servicios</h1>
+    <p>Catálogo de servicios ofrecidos por SANTRIX STUDIO.</p>
+  </div>
+  <a href="/servicios/create" class="btn">Nuevo servicio</a>
+</section>
+
+<section class="table-card">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Servicio</th>
+        <th>Descripción</th>
+        <th>Precio base</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (servicios.length === 0) { %>
+        <tr>
+          <td colspan="5" class="empty-state">No hay servicios registrados.</td>
+        </tr>
+      <% } %>
+      <% servicios.forEach((servicio) => { %>
+        <tr>
+          <td data-label="ID"><%= servicio.id_servicio %></td>
+          <td data-label="Servicio"><%= servicio.nombre_servicio %></td>
+          <td data-label="Descripción"><%= servicio.descripcion || '-' %></td>
+          <td data-label="Precio base">S/ <%= Number(servicio.precio_base).toFixed(2) %></td>
+          <td data-label="Acciones" class="actions">
+            <a class="btn btn-small btn-secondary" href="/servicios/edit/<%= servicio.id_servicio %>">Editar</a>
+            <form action="/servicios/<%= servicio.id_servicio %>?_method=DELETE" method="POST">
+              <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('¿Eliminar este servicio?')">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/footer') %>

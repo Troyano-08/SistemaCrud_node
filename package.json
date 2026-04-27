@@ -1,0 +1,26 @@
+{
+  "name": "crud_node",
+  "version": "1.0.0",
+  "description": "Sistema CRUD web para SANTRIX STUDIO con Node.js, Express, MySQL y EJS.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mysql",
+    "ejs",
+    "crud"
+  ],
+  "author": "SANTRIX STUDIO",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "method-override": "^3.0.0",
+    "mysql2": "^3.15.3"
+  }
+}

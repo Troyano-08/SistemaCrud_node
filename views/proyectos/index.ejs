@@ -1,0 +1,57 @@
+<%- include('../partials/header') %>
+
+<section class="section-heading">
+  <div>
+    <h1>Proyectos</h1>
+    <p>Seguimiento de proyectos con relaciones completas a cliente, servicio y usuario.</p>
+  </div>
+  <a href="/proyectos/create" class="btn">Nuevo proyecto</a>
+</section>
+
+<section class="table-card">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Proyecto</th>
+        <th>Cliente</th>
+        <th>Servicio</th>
+        <th>Responsable</th>
+        <th>Estado</th>
+        <th>Inicio</th>
+        <th>Entrega</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (proyectos.length === 0) { %>
+        <tr>
+          <td colspan="9" class="empty-state">No hay proyectos registrados.</td>
+        </tr>
+      <% } %>
+      <% proyectos.forEach((proyecto) => { %>
+        <tr>
+          <td data-label="ID"><%= proyecto.id_proyecto %></td>
+          <td data-label="Proyecto">
+            <strong><%= proyecto.nombre_proyecto %></strong>
+            <span class="table-note"><%= proyecto.descripcion || 'Sin descripción' %></span>
+          </td>
+          <td data-label="Cliente"><%= proyecto.cliente_nombre %></td>
+          <td data-label="Servicio"><%= proyecto.nombre_servicio %></td>
+          <td data-label="Responsable"><%= proyecto.usuario_nombre %></td>
+          <td data-label="Estado"><span class="status"><%= proyecto.estado %></span></td>
+          <td data-label="Inicio"><%= proyecto.fecha_inicio ? proyecto.fecha_inicio.toISOString().slice(0, 10) : '-' %></td>
+          <td data-label="Entrega"><%= proyecto.fecha_entrega ? proyecto.fecha_entrega.toISOString().slice(0, 10) : '-' %></td>
+          <td data-label="Acciones" class="actions">
+            <a class="btn btn-small btn-secondary" href="/proyectos/edit/<%= proyecto.id_proyecto %>">Editar</a>
+            <form action="/proyectos/<%= proyecto.id_proyecto %>?_method=DELETE" method="POST">
+              <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('¿Eliminar este proyecto?')">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/footer') %>

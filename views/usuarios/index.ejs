@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<section class="section-heading">
+  <div>
+    <h1>Usuarios</h1>
+    <p>Gestión básica de usuarios responsables dentro del sistema.</p>
+  </div>
+  <a href="/usuarios/create" class="btn">Nuevo usuario</a>
+</section>
+
+<section class="table-card">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Rol</th>
+        <th>Password</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (usuarios.length === 0) { %>
+        <tr>
+          <td colspan="6" class="empty-state">No hay usuarios registrados.</td>
+        </tr>
+      <% } %>
+      <% usuarios.forEach((usuario) => { %>
+        <tr>
+          <td data-label="ID"><%= usuario.id_usuario %></td>
+          <td data-label="Nombre"><%= usuario.nombre %></td>
+          <td data-label="Correo"><%= usuario.correo %></td>
+          <td data-label="Rol"><%= usuario.rol %></td>
+          <td data-label="Password"><%= '*'.repeat(String(usuario.password || '').length || 8) %></td>
+          <td data-label="Acciones" class="actions">
+            <a class="btn btn-small btn-secondary" href="/usuarios/edit/<%= usuario.id_usuario %>">Editar</a>
+            <form action="/usuarios/<%= usuario.id_usuario %>?_method=DELETE" method="POST">
+              <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('¿Eliminar este usuario?')">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/footer') %>

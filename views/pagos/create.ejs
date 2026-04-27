@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+
+<section class="section-heading">
+  <div>
+    <h1>Nuevo pago</h1>
+    <p>Registra un pago vinculado a un proyecto existente.</p>
+  </div>
+  <a href="/pagos" class="btn btn-secondary">Volver</a>
+</section>
+
+<section class="form-card">
+  <% if (errorMessage) { %>
+    <div class="alert alert-error"><%= errorMessage %></div>
+  <% } %>
+  <form action="/pagos" method="POST" class="form-grid">
+    <label class="full-width">
+      Proyecto *
+      <select name="id_proyecto" required>
+        <option value="">Selecciona un proyecto</option>
+        <% proyectos.forEach((proyecto) => { %>
+          <option value="<%= proyecto.id_proyecto %>" <%= String(pago.id_proyecto) === String(proyecto.id_proyecto) ? 'selected' : '' %>><%= proyecto.nombre_proyecto %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>
+      Fecha de pago *
+      <input type="date" name="fecha_pago" value="<%= pago.fecha_pago %>" required>
+    </label>
+    <label>
+      Monto *
+      <input type="number" step="0.01" min="0" name="monto" value="<%= pago.monto %>" required>
+    </label>
+    <label>
+      Método de pago *
+      <input type="text" name="metodo_pago" value="<%= pago.metodo_pago %>" required>
+    </label>
+    <label>
+      Estado del pago *
+      <input type="text" name="estado_pago" value="<%= pago.estado_pago %>" required>
+    </label>
+    <div class="form-actions full-width">
+      <button type="submit" class="btn">Guardar pago</button>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

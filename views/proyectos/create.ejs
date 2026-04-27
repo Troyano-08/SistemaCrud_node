@@ -1,0 +1,69 @@
+<%- include('../partials/header') %>
+
+<section class="section-heading">
+  <div>
+    <h1>Nuevo proyecto</h1>
+    <p>Asocia cliente, servicio y responsable para crear un proyecto operativo.</p>
+  </div>
+  <a href="/proyectos" class="btn btn-secondary">Volver</a>
+</section>
+
+<section class="form-card">
+  <% if (errorMessage) { %>
+    <div class="alert alert-error"><%= errorMessage %></div>
+  <% } %>
+  <form action="/proyectos" method="POST" class="form-grid">
+    <label class="full-width">
+      Nombre del proyecto *
+      <input type="text" name="nombre_proyecto" value="<%= proyecto.nombre_proyecto %>" required>
+    </label>
+    <label class="full-width">
+      Descripción
+      <textarea name="descripcion" rows="4"><%= proyecto.descripcion %></textarea>
+    </label>
+    <label>
+      Fecha de inicio
+      <input type="date" name="fecha_inicio" value="<%= proyecto.fecha_inicio %>">
+    </label>
+    <label>
+      Fecha de entrega
+      <input type="date" name="fecha_entrega" value="<%= proyecto.fecha_entrega %>">
+    </label>
+    <label>
+      Estado *
+      <input type="text" name="estado" value="<%= proyecto.estado %>" required>
+    </label>
+    <label>
+      Cliente *
+      <select name="id_cliente" required>
+        <option value="">Selecciona un cliente</option>
+        <% clientes.forEach((cliente) => { %>
+          <option value="<%= cliente.id_cliente %>" <%= String(proyecto.id_cliente) === String(cliente.id_cliente) ? 'selected' : '' %>><%= cliente.nombre %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>
+      Servicio *
+      <select name="id_servicio" required>
+        <option value="">Selecciona un servicio</option>
+        <% servicios.forEach((servicio) => { %>
+          <option value="<%= servicio.id_servicio %>" <%= String(proyecto.id_servicio) === String(servicio.id_servicio) ? 'selected' : '' %>><%= servicio.nombre_servicio %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>
+      Usuario responsable *
+      <select name="id_usuario" required>
+        <option value="">Selecciona un usuario</option>
+        <% usuarios.forEach((usuario) => { %>
+          <option value="<%= usuario.id_usuario %>" <%= String(proyecto.id_usuario) === String(usuario.id_usuario) ? 'selected' : '' %>><%= usuario.nombre %> - <%= usuario.rol %></option>
+        <% }) %>
+      </select>
+    </label>
+    <div class="form-actions full-width">
+      <button type="submit" class="btn">Guardar proyecto</button>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

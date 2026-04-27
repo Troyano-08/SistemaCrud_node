@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+
+<section class="section-heading">
+  <div>
+    <h1>Editar cliente</h1>
+    <p>Actualiza los datos del cliente seleccionado.</p>
+  </div>
+  <a href="/clientes" class="btn btn-secondary">Volver</a>
+</section>
+
+<section class="form-card">
+  <% if (errorMessage) { %>
+    <div class="alert alert-error"><%= errorMessage %></div>
+  <% } %>
+  <form action="/clientes/<%= cliente.id_cliente %>?_method=PUT" method="POST" class="form-grid">
+    <label>
+      Nombre *
+      <input type="text" name="nombre" value="<%= cliente.nombre %>" required>
+    </label>
+    <label>
+      Empresa
+      <input type="text" name="empresa" value="<%= cliente.empresa || '' %>">
+    </label>
+    <label>
+      Teléfono
+      <input type="text" name="telefono" value="<%= cliente.telefono || '' %>">
+    </label>
+    <label>
+      Correo *
+      <input type="email" name="correo" value="<%= cliente.correo %>" required>
+    </label>
+    <label class="full-width">
+      Dirección
+      <input type="text" name="direccion" value="<%= cliente.direccion || '' %>">
+    </label>
+    <div class="form-actions full-width">
+      <button type="submit" class="btn">Actualizar cliente</button>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

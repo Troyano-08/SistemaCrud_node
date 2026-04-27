@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<section class="section-heading">
+  <div>
+    <h1>Clientes</h1>
+    <p>Listado general de clientes registrados.</p>
+  </div>
+  <a href="/clientes/create" class="btn">Nuevo cliente</a>
+</section>
+
+<section class="table-card">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Empresa</th>
+        <th>Teléfono</th>
+        <th>Correo</th>
+        <th>Dirección</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (clientes.length === 0) { %>
+        <tr>
+          <td colspan="7" class="empty-state">No hay clientes registrados.</td>
+        </tr>
+      <% } %>
+      <% clientes.forEach((cliente) => { %>
+        <tr>
+          <td data-label="ID"><%= cliente.id_cliente %></td>
+          <td data-label="Nombre"><%= cliente.nombre %></td>
+          <td data-label="Empresa"><%= cliente.empresa || '-' %></td>
+          <td data-label="Teléfono"><%= cliente.telefono || '-' %></td>
+          <td data-label="Correo"><%= cliente.correo %></td>
+          <td data-label="Dirección"><%= cliente.direccion || '-' %></td>
+          <td data-label="Acciones" class="actions">
+            <a class="btn btn-small btn-secondary" href="/clientes/edit/<%= cliente.id_cliente %>">Editar</a>
+            <form action="/clientes/<%= cliente.id_cliente %>?_method=DELETE" method="POST">
+              <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('¿Eliminar este cliente?')">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/footer') %>

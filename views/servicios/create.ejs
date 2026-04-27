@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+
+<section class="section-heading">
+  <div>
+    <h1>Nuevo servicio</h1>
+    <p>Registra un servicio con su descripción y precio base.</p>
+  </div>
+  <a href="/servicios" class="btn btn-secondary">Volver</a>
+</section>
+
+<section class="form-card">
+  <% if (errorMessage) { %>
+    <div class="alert alert-error"><%= errorMessage %></div>
+  <% } %>
+  <form action="/servicios" method="POST" class="form-grid">
+    <label>
+      Nombre del servicio *
+      <input type="text" name="nombre_servicio" value="<%= servicio.nombre_servicio %>" required>
+    </label>
+    <label>
+      Precio base *
+      <input type="number" step="0.01" min="0" name="precio_base" value="<%= servicio.precio_base %>" required>
+    </label>
+    <label class="full-width">
+      Descripción
+      <textarea name="descripcion" rows="5"><%= servicio.descripcion %></textarea>
+    </label>
+    <div class="form-actions full-width">
+      <button type="submit" class="btn">Guardar servicio</button>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

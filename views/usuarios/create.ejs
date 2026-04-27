@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+
+<section class="section-heading">
+  <div>
+    <h1>Nuevo usuario</h1>
+    <p>Registra un usuario para asignación de proyectos.</p>
+  </div>
+  <a href="/usuarios" class="btn btn-secondary">Volver</a>
+</section>
+
+<section class="form-card">
+  <% if (errorMessage) { %>
+    <div class="alert alert-error"><%= errorMessage %></div>
+  <% } %>
+  <form action="/usuarios" method="POST" class="form-grid">
+    <label>
+      Nombre *
+      <input type="text" name="nombre" value="<%= usuario.nombre %>" required>
+    </label>
+    <label>
+      Correo *
+      <input type="email" name="correo" value="<%= usuario.correo %>" required>
+    </label>
+    <label>
+      Password *
+      <input type="text" name="password" value="<%= usuario.password %>" required>
+    </label>
+    <label>
+      Rol *
+      <input type="text" name="rol" value="<%= usuario.rol %>" required>
+    </label>
+    <div class="form-actions full-width">
+      <button type="submit" class="btn">Guardar usuario</button>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

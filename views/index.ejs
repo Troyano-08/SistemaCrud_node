@@ -1,0 +1,72 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div>
+    <span class="badge">Panel Administrativo</span>
+    <h1>Gestión integral para SANTRIX STUDIO</h1>
+    <p>Administra clientes, servicios, proyectos, pagos y usuarios desde una interfaz clara, ordenada y lista para operar en entorno local.</p>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <h2>Clientes</h2>
+    <p class="stat-number"><%= stats.clientes %></p>
+    <a href="/clientes">Ver módulo</a>
+  </article>
+  <article class="stat-card">
+    <h2>Servicios</h2>
+    <p class="stat-number"><%= stats.servicios %></p>
+    <a href="/servicios">Ver módulo</a>
+  </article>
+  <article class="stat-card">
+    <h2>Proyectos</h2>
+    <p class="stat-number"><%= stats.proyectos %></p>
+    <a href="/proyectos">Ver módulo</a>
+  </article>
+  <article class="stat-card">
+    <h2>Pagos</h2>
+    <p class="stat-number"><%= stats.pagos %></p>
+    <a href="/pagos">Ver módulo</a>
+  </article>
+  <article class="stat-card">
+    <h2>Usuarios</h2>
+    <p class="stat-number"><%= stats.usuarios %></p>
+    <a href="/usuarios">Ver módulo</a>
+  </article>
+  <article class="stat-card highlight">
+    <h2>Ingresos registrados</h2>
+    <p class="stat-number">S/ <%= Number(stats.ingresos).toFixed(2) %></p>
+    <span>Total acumulado en pagos</span>
+  </article>
+</section>
+
+<section class="module-grid">
+  <article class="module-card">
+    <h3>Clientes</h3>
+    <p>Registro y mantenimiento de la cartera comercial.</p>
+    <a class="btn btn-secondary" href="/clientes/create">Nuevo cliente</a>
+  </article>
+  <article class="module-card">
+    <h3>Servicios</h3>
+    <p>Catálogo de servicios con descripción y precio base.</p>
+    <a class="btn btn-secondary" href="/servicios/create">Nuevo servicio</a>
+  </article>
+  <article class="module-card">
+    <h3>Proyectos</h3>
+    <p>Asignación de proyectos con cliente, servicio y responsable.</p>
+    <a class="btn btn-secondary" href="/proyectos/create">Nuevo proyecto</a>
+  </article>
+  <article class="module-card">
+    <h3>Pagos</h3>
+    <p>Control simple de pagos por proyecto y estado.</p>
+    <a class="btn btn-secondary" href="/pagos/create">Nuevo pago</a>
+  </article>
+  <article class="module-card">
+    <h3>Usuarios</h3>
+    <p>Gestión de responsables y roles dentro del estudio.</p>
+    <a class="btn btn-secondary" href="/usuarios/create">Nuevo usuario</a>
+  </article>
+</section>
+
+<%- include('partials/footer') %>
